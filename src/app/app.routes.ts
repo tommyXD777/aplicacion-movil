@@ -55,4 +55,9 @@ export const routes: Routes = [
     path: 'send-message',
     loadComponent: () => import('./send-message/send-message.page').then( m => m.SendMessagePage)
   },
+  {
+    path: 'estadisticas',
+    loadComponent: () => import('./estadisticas/estadisticas.page').then( m => m.EstadisticasPage),
+    canActivate: [authGuard]
+  },
 ]

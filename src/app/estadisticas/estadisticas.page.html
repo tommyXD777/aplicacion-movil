@@ -1,0 +1,32 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Estadísticas</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true">
+  <ion-header collapse="condense">
+    <ion-toolbar>
+      <ion-title size="large">Estadísticas</ion-title>
+    </ion-toolbar>
+  </ion-header>
+
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>Conversaciones por Contacto</ion-card-title>
+      <ion-card-subtitle>Porcentaje de mensajes totales</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <div *ngFor="let stat of stats" class="stat-item">
+        <div class="stat-label">{{ stat.email }}</div>
+        <div class="stat-bar-container">
+          <div class="stat-bar" [style.width.%]="stat.percentage"></div>
+        </div>
+        <div class="stat-percentage">{{ stat.percentage }}%</div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+</ion-content>
