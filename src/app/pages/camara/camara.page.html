@@ -1,0 +1,94 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Cámara</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="camera-container">
+    <!-- Updated UI to show photo preview and upload functionality -->
+    <ion-card>
+      <ion-card-header>
+        <ion-card-title>Enviar Foto</ion-card-title>
+        <ion-card-subtitle>Toma una foto y envíala a un contacto</ion-card-subtitle>
+      </ion-card-header>
+      <ion-card-content>
+        <ion-item *ngIf="isFromChat">
+          <ion-label>Enviando foto a: {{ recipientEmail }}</ion-label>
+        </ion-item>
+
+        <ion-button expand="block" (click)="takePhoto()" [disabled]="uploading" class="ion-margin-top">
+          <ion-icon name="camera" slot="start"></ion-icon>
+          Tomar Foto
+        </ion-button>
+
+        <div *ngIf="photo" class="ion-margin-top">
+          <img [src]="photo" alt="Foto tomada" style="width: 100%; border-radius: 8px;" />
+
+          <ion-button expand="block" (click)="uploadPhoto()" color="success" class="ion-margin-top" [disabled]="uploading">
+            <ion-icon name="cloud-upload" slot="start"></ion-icon>
+            <span *ngIf="!uploading">Subir Foto</span>
+            <span *ngIf="uploading">Subiendo...</span>
+          </ion-button>
+
+          <ion-button expand="block" (click)="clearPhoto()" fill="outline" color="danger" class="ion-margin-top" [disabled]="uploading">
+            <ion-icon name="trash" slot="start"></ion-icon>
+            Descartar Foto
+          </ion-button>
+        </div>
+
+        <ion-card *ngIf="downloadUrl" class="ion-margin-top">
+          <ion-card-header>
+            <ion-card-title>Foto Subida</ion-card-title>
+          </ion-card-header>
+          <ion-card-content>
+            <ion-item class="ion-margin-top">
+              <ion-label>Seleccionar Contacto</ion-label>
+              <ion-select [(ngModel)]="selectedContactEmail" placeholder="Elegir contacto">
+                <ion-select-option *ngFor="let contact of contacts" [value]="contact.email">
+                  {{ contact.name }} ({{ contact.email }})
+                </ion-select-option>
+              </ion-select>
+            </ion-item>
+
+            <ion-item *ngIf="!selectedContactEmail">
+              <ion-label position="stacked">O escribe el email</ion-label>
+              <ion-input
+                [(ngModel)]="recipientEmail"
+                placeholder="ejemplo@gmail.com"
+                type="email"
+                clearInput="true">
+              </ion-input>
+            </ion-item>
+
+            <ion-button
+              expand="block"
+              (click)="sendPhoto()"
+              [disabled]="!selectedContactEmail && !recipientEmail"
+              class="ion-margin-top">
+              <ion-icon name="send" slot="start"></ion-icon>
+              Compartir Foto
+            </ion-button>
+
+            <ion-button
+              expand="block"
+              fill="outline"
+              (click)="clearPhoto()"
+              class="ion-margin-top">
+              <ion-icon name="refresh" slot="start"></ion-icon>
+              Tomar Otra Foto
+            </ion-button>
+          </ion-card-content>
+        </ion-card>
+
+        <div *ngIf="!photo" class="ion-text-center ion-margin-top">
+          <ion-icon name="camera-outline" style="font-size: 100px;" color="medium"></ion-icon>
+          <p class="ion-padding">Presiona el botón para tomar una foto</p>
+        </div>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

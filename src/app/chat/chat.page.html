@@ -1,0 +1,54 @@
+<ion-header [translucent]="true">
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>{{ chatEmail }}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button fill="clear" (click)="openActionSheet()">
+        <ion-icon name="menu-outline" size="large"></ion-icon>
+        <ion-label>Más</ion-label>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+  <ion-toolbar *ngIf="showSearch">
+    <ion-searchbar [(ngModel)]="searchTerm" placeholder="Buscar mensajes..." (ionInput)="filterMessages()"></ion-searchbar>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content [fullscreen]="true" scrollY="true">
+  <ion-list>
+    <ion-item *ngFor="let msg of filteredMessages" [ngClass]="{'message-sent': msg.senderEmail === userEmail, 'message-received': msg.senderEmail !== userEmail}">
+      <ion-label>
+        <p *ngIf="msg.type === 'text'">{{ msg.content }}</p>
+        <p *ngIf="msg.type === 'image'">
+          <ion-img [src]="msg.imageUrl" style="max-width: 200px; border-radius: 8px;"></ion-img>
+        </p>
+        <p *ngIf="msg.type === 'file'">
+          📎 <a [href]="msg.fileUrl" target="_blank">{{ msg.fileName }}</a>
+          <span *ngIf="msg.fileSize"> ({{ (msg.fileSize / 1024).toFixed(1) }} KB)</span>
+        </p>
+        <p *ngIf="msg.type === 'location'">
+          📍 <a href="#" (click)="openLocation(msg.locationData)" *ngIf="msg.locationData">Ubicación: {{ msg.locationData.lat.toFixed(6) }}, {{ msg.locationData.lng.toFixed(6) }}</a>
+        </p>
+        <p *ngIf="msg.type === 'audio'">
+          🎵 Audio recibido
+        </p>
+        <p *ngIf="msg.type === 'contact'">
+          👤 Contacto compartido
+        </p>
+        <small>{{ msg.timestamp?.toDate?.() | date:'shortTime' }}</small>
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+  <!-- Input at bottom -->
+  <div style="padding: 10px; border-top: 1px solid #ccc; background: white;">
+    <ion-item>
+      <ion-input [(ngModel)]="newMessage" placeholder="Escribe un mensaje..." (keyup.enter)="sendMessage()"></ion-input>
+      <ion-button fill="clear" slot="end" (click)="sendMessage()" [disabled]="sending">
+        <ion-icon name="send"></ion-icon>
+      </ion-button>
+    </ion-item>
+  </div>
+</ion-content>

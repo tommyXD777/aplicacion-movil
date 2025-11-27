@@ -1,0 +1,110 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Subir Archivo</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="upload-container">
+    <ion-icon name="cloud-upload-outline" style="font-size: 100px;" color="primary"></ion-icon>
+    <h2>Enviar Archivo</h2>
+    <p>Selecciona un archivo y envíalo a un contacto</p>
+
+    <ion-item *ngIf="isFromChat">
+      <ion-label>Enviando archivo a: {{ recipientEmail }}</ion-label>
+    </ion-item>
+
+    <input type="file" (change)="onFileSelected($event)" style="display: none;" #fileInput />
+
+    <ion-button expand="block" (click)="fileInput.click()" [disabled]="uploading">
+      <ion-icon name="folder-open" slot="start"></ion-icon>
+      Seleccionar Archivo
+    </ion-button>
+
+    <ion-card *ngIf="selectedFile" class="ion-margin-top">
+      <ion-card-header>
+        <ion-card-title>Archivo Seleccionado</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p><strong>Nombre:</strong> {{ selectedFile.name }}</p>
+        <p><strong>Tamaño:</strong> {{ (selectedFile.size / 1024).toFixed(2) }} KB</p>
+        <p><strong>Tipo:</strong> {{ selectedFile.type }}</p>
+
+        <ion-progress-bar *ngIf="uploading" [value]="uploadProgress / 100" class="ion-margin-top"></ion-progress-bar>
+        <p *ngIf="uploading" class="ion-text-center">{{ uploadProgress }}% completado</p>
+
+        <ion-button
+          expand="block"
+          (click)="uploadFile()"
+          [disabled]="uploading"
+          class="ion-margin-top">
+          <ion-icon name="cloud-upload" slot="start"></ion-icon>
+          <span *ngIf="!uploading">Subir Archivo</span>
+          <span *ngIf="uploading">Subiendo...</span>
+        </ion-button>
+
+        <ion-button
+          expand="block"
+          fill="outline"
+          color="danger"
+          (click)="clearFile()"
+          [disabled]="uploading"
+          class="ion-margin-top">
+          <ion-icon name="trash" slot="start"></ion-icon>
+          Limpiar
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+
+    <ion-card *ngIf="downloadUrl" class="ion-margin-top">
+      <ion-card-header>
+        <ion-card-title>Archivo Subido</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p><strong>Nombre:</strong> {{ selectedFile?.name }}</p>
+        <p><strong>URL de descarga:</strong></p>
+        <a [href]="downloadUrl" target="_blank" class="download-link">{{ downloadUrl }}</a>
+
+        <ion-item class="ion-margin-top">
+          <ion-label>Seleccionar Contacto</ion-label>
+          <ion-select [(ngModel)]="selectedContactEmail" placeholder="Elegir contacto">
+            <ion-select-option *ngFor="let contact of contacts" [value]="contact.email">
+              {{ contact.name }} ({{ contact.email }})
+            </ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item *ngIf="!selectedContactEmail">
+          <ion-label position="stacked">O escribe el email</ion-label>
+          <ion-input
+            [(ngModel)]="recipientEmail"
+            placeholder="ejemplo@gmail.com"
+            type="email"
+            clearInput="true">
+          </ion-input>
+        </ion-item>
+
+        <ion-button
+          expand="block"
+          (click)="sendFile()"
+          [disabled]="!selectedContactEmail && !recipientEmail"
+          class="ion-margin-top">
+          <ion-icon name="send" slot="start"></ion-icon>
+          Compartir Archivo
+        </ion-button>
+
+        <ion-button
+          expand="block"
+          fill="outline"
+          (click)="clearFile()"
+          class="ion-margin-top">
+          <ion-icon name="refresh" slot="start"></ion-icon>
+          Subir Otro Archivo
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>

@@ -1,0 +1,49 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Iniciar Sesión</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="login-container">
+    <ion-icon name="log-in-outline" style="font-size: 80px;" color="primary"></ion-icon>
+    <h1>Bienvenido</h1>
+    <p>Ingresa tus credenciales</p>
+
+    <ion-list>
+      <ion-item>
+        <ion-input
+          label="Email"
+          label-placement="floating"
+          type="email"
+          [(ngModel)]="email"
+          placeholder="tu@email.com"
+        ></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          label="Contraseña"
+          label-placement="floating"
+          type="password"
+          [(ngModel)]="password"
+          placeholder="••••••••"
+        ></ion-input>
+      </ion-item>
+    </ion-list>
+
+    <ion-text color="danger" *ngIf="errorMessage">
+      <p class="ion-text-center">{{ errorMessage }}</p>
+    </ion-text>
+
+    <ion-button expand="block" (click)="login()" class="ion-margin-top">
+      <ion-icon name="log-in" slot="start"></ion-icon>
+      Iniciar Sesión
+    </ion-button>
+
+    <ion-button expand="block" fill="outline" (click)="goToRegister()" class="ion-margin-top">
+      <ion-icon name="person-add" slot="start"></ion-icon>
+      Crear Cuenta
+    </ion-button>
+  </div>
+</ion-content>

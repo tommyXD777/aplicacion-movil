@@ -1,0 +1,58 @@
+<ion-content>
+  <ion-card>
+   <ion-card-header>
+     <ion-card-title>Enviar Mensaje</ion-card-title>
+     <ion-card-subtitle>Escribe el email de cualquier usuario registrado</ion-card-subtitle>
+   </ion-card-header>
+   <ion-card-content>
+     <!-- Opción 1: Seleccionar de contactos registrados -->
+     <ion-item *ngIf="contacts.length > 0">
+       <ion-label>Seleccionar Contacto Registrado</ion-label>
+       <ion-select [(ngModel)]="selectedContactEmail" placeholder="O elige un contacto">
+         <ion-select-option *ngFor="let contact of contacts" [value]="contact.email">
+           {{ contact.name }} ({{ contact.email }})
+         </ion-select-option>
+       </ion-select>
+     </ion-item>
+
+     <!-- Opción 2: Escribir email directamente -->
+     <ion-item>
+       <ion-label position="stacked">O escribe el email directamente</ion-label>
+       <ion-input
+         [(ngModel)]="recipientEmail"
+         placeholder="ejemplo@gmail.com"
+         type="email"
+         clearInput="true">
+       </ion-input>
+     </ion-item>
+
+     <!-- Mostrar email final seleccionado -->
+     <ion-item *ngIf="selectedContactEmail || recipientEmail">
+       <ion-label>
+         <strong>Destinatario:</strong> {{ selectedContactEmail || recipientEmail }}
+       </ion-label>
+     </ion-item>
+     <ion-item>
+       <ion-label position="stacked">Mensaje</ion-label>
+       <ion-textarea
+         placeholder="Escribe tu mensaje..."
+         [(ngModel)]="newMessage"
+         rows="3"
+         clearInput="true">
+       </ion-textarea>
+     </ion-item>
+     <ion-button
+       expand="block"
+       (click)="sendMessage()"
+       [disabled]="sendingMessage || !newMessage.trim() || (!selectedContactEmail && !recipientEmail)"
+       class="ion-margin-top">
+       <ion-icon name="send" slot="start"></ion-icon>
+       <span *ngIf="!sendingMessage">Enviar Mensaje</span>
+       <span *ngIf="sendingMessage">Enviando...</span>
+     </ion-button>
+     <ion-button expand="block" fill="outline" (click)="dismiss()" class="ion-margin-top">
+       Cancelar
+     </ion-button>
+   </ion-card-content>
+ </ion-card>
+</ion-content>

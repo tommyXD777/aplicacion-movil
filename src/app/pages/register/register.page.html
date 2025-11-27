@@ -1,0 +1,68 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-title>Crear Cuenta</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="register-container">
+    <ion-icon name="person-add-outline" style="font-size: 80px;" color="primary"></ion-icon>
+    <h1>Crear Cuenta</h1>
+    <p>Regístrate para comenzar a usar la aplicación</p>
+
+    <ion-list>
+      <ion-item>
+        <ion-input
+          label="Email"
+          label-placement="floating"
+          type="email"
+          [(ngModel)]="email"
+          placeholder="tu@email.com"
+        ></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          label="Contraseña"
+          label-placement="floating"
+          type="password"
+          [(ngModel)]="password"
+          placeholder="••••••••"
+        ></ion-input>
+      </ion-item>
+
+      <ion-item>
+        <ion-input
+          label="Confirmar Contraseña"
+          label-placement="floating"
+          type="password"
+          [(ngModel)]="confirmPassword"
+          placeholder="••••••••"
+        ></ion-input>
+      </ion-item>
+    </ion-list>
+
+    <ion-text color="danger" *ngIf="errorMessage" class="ion-text-center">
+      <p>{{ errorMessage }}</p>
+    </ion-text>
+
+    <ion-button
+      expand="block"
+      (click)="register()"
+      [disabled]="loading"
+      class="ion-margin-top">
+      <ion-icon name="person-add" slot="start"></ion-icon>
+      <span *ngIf="!loading">Crear Cuenta</span>
+      <span *ngIf="loading">Creando cuenta...</span>
+    </ion-button>
+
+    <ion-button
+      expand="block"
+      fill="outline"
+      (click)="goToLogin()"
+      class="ion-margin-top">
+      <ion-icon name="log-in" slot="start"></ion-icon>
+      Ya tengo cuenta
+    </ion-button>
+  </div>
+</ion-content>

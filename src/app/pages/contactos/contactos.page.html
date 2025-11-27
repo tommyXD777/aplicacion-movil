@@ -1,0 +1,98 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Contactos</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+
+  <!-- FORMULARIO -->
+  <ion-card class="ion-margin-vertical">
+    <ion-card-header>
+      <ion-card-title class="ion-text-center">Agregar Contacto</ion-card-title>
+      <ion-card-subtitle class="ion-text-center">
+        Guarda tus contactos en Firebase
+      </ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item lines="full">
+        <ion-label position="floating">Nombre *</ion-label>
+        <ion-input [(ngModel)]="newContact.name" type="text" [disabled]="loading"></ion-input>
+      </ion-item>
+
+      <ion-item lines="full">
+        <ion-label position="floating">Teléfono *</ion-label>
+        <ion-input [(ngModel)]="newContact.phone" type="tel" [disabled]="loading"></ion-input>
+      </ion-item>
+
+      <ion-item lines="full">
+        <ion-label position="floating">Email (opcional)</ion-label>
+        <ion-input [(ngModel)]="newContact.email" type="email" [disabled]="loading"></ion-input>
+      </ion-item>
+
+      <ion-button expand="block" class="ion-margin-top" (click)="addContact()" [disabled]="loading">
+        <ion-icon name="add-circle" slot="start"></ion-icon>
+        <span *ngIf="!loading">Agregar Contacto</span>
+        <span *ngIf="loading">Guardando...</span>
+      </ion-button>
+
+    </ion-card-content>
+  </ion-card>
+
+
+  <!-- LISTA DE CONTACTOS -->
+<ion-card *ngIf="contacts.length > 0">
+  <ion-card-header>
+    <ion-card-title class="ion-text-center">
+      Mis Contactos ({{ contacts.length }})
+    </ion-card-title>
+  </ion-card-header>
+
+  <ion-list>
+    <ion-item *ngFor="let contact of contacts" lines="full">
+      <ion-icon
+        name="person-circle"
+        slot="start"
+        style="font-size: 36px; color: var(--ion-color-primary);"
+      ></ion-icon>
+
+      <ion-label>
+        <h2 style="font-weight: 600;">{{ contact.name }}</h2>
+        <p>{{ contact.phone }}</p>
+        <p *ngIf="contact.email">{{ contact.email }}</p>
+
+        <!-- Botones siempre visibles -->
+        <div style="margin-top: 8px; display: flex; gap: 10px;">
+          <ion-button size="small" fill="outline" color="primary" (click)="editContact(contact)">
+            <ion-icon name="create" slot="start"></ion-icon>
+            Editar
+          </ion-button>
+
+          <ion-button size="small" fill="outline" color="danger" (click)="deleteContact(contact)">
+            <ion-icon name="trash" slot="start"></ion-icon>
+            Eliminar
+          </ion-button>
+        </div>
+      </ion-label>
+
+    </ion-item>
+  </ion-list>
+</ion-card>
+
+  <!-- SIN CONTACTOS -->
+  <ion-card *ngIf="contacts.length === 0 && !loading" class="ion-text-center ion-padding">
+    <ion-icon name="people-outline" style="font-size: 64px;" color="medium"></ion-icon>
+    <p class="ion-padding">No tienes contactos guardados todavía</p>
+  </ion-card>
+
+
+  <!-- LOADING -->
+  <div *ngIf="loading" class="ion-text-center ion-padding">
+    <ion-spinner name="crescent"></ion-spinner>
+  </div>
+
+</ion-content>

@@ -1,0 +1,31 @@
+// 🔥 FIRESTORE RULES - REGLAS SIMPLIFICADAS PARA DESARROLLO
+// Copia y pega esto EXACTAMENTE en Firebase Console > Firestore > Rules
+
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // PERMITIR TODO para usuarios autenticados (para desarrollo)
+    match /{document=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
+
+// 🔥 STORAGE RULES - REGLAS SIMPLIFICADAS PARA DESARROLLO
+// Copia y pega esto EXACTAMENTE en Firebase Console > Storage > Rules
+
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    match /{allPaths=**} {
+      allow read, write: if request.auth != null;
+    }
+  }
+}
+
+// 📋 INSTRUCCIONES:
+// 1. Ve a https://console.firebase.google.com/
+// 2. Selecciona tu proyecto "miredapp-e3065"
+// 3. Firestore Database > Rules > Pega las reglas de Firestore
+// 4. Storage > Rules > Pega las reglas de Storage
+// 5. Haz clic en "Publicar"

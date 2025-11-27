@@ -1,0 +1,64 @@
+<ion-header>
+  <ion-toolbar color="primary">
+    <ion-buttons slot="start">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+    <ion-title>Ubicación</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content class="ion-padding">
+  <div class="location-container">
+    <ion-icon name="location-outline" style="font-size: 100px;" color="primary"></ion-icon>
+    <h2>Compartir Ubicación</h2>
+    <p>Comparte tu ubicación GPS con un contacto.</p>
+
+    <ion-item *ngIf="isFromChat">
+      <ion-label>Compartiendo ubicación con: {{ recipientEmail }}</ion-label>
+    </ion-item>
+
+    <ion-button expand="block" (click)="getLocation()" [disabled]="sharing" class="ion-margin-top">
+      <ion-icon name="navigate" slot="start"></ion-icon>
+      <span *ngIf="!sharing">Obtener Ubicación</span>
+      <span *ngIf="sharing">Obteniendo...</span>
+    </ion-button>
+
+    <ion-card *ngIf="latitude && longitude" class="ion-margin-top">
+      <ion-card-header>
+        <ion-card-title>Ubicación Obtenida</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p><strong>Latitud:</strong> {{ latitude }}</p>
+        <p><strong>Longitud:</strong> {{ longitude }}</p>
+
+        <ion-item class="ion-margin-top">
+          <ion-label>Seleccionar Contacto</ion-label>
+          <ion-select [(ngModel)]="selectedContactEmail" placeholder="Elegir contacto">
+            <ion-select-option *ngFor="let contact of contacts" [value]="contact.email">
+              {{ contact.name }} ({{ contact.email }})
+            </ion-select-option>
+          </ion-select>
+        </ion-item>
+
+        <ion-item *ngIf="!selectedContactEmail">
+          <ion-label position="stacked">O escribe el email</ion-label>
+          <ion-input
+            [(ngModel)]="recipientEmail"
+            placeholder="ejemplo@gmail.com"
+            type="email"
+            clearInput="true">
+          </ion-input>
+        </ion-item>
+
+        <ion-button
+          expand="block"
+          (click)="sendLocation()"
+          [disabled]="!selectedContactEmail && !recipientEmail"
+          class="ion-margin-top">
+          <ion-icon name="send" slot="start"></ion-icon>
+          Compartir Ubicación
+        </ion-button>
+      </ion-card-content>
+    </ion-card>
+  </div>
+</ion-content>
